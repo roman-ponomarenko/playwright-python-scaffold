@@ -989,15 +989,18 @@ touch tests/__init__.py tests/ui/__init__.py
 
 # 4. Copy templates from this scaffold into the created files
 
+# 5. Install playwright-cli skill
 
-# 5. Configure environment
+playwright-cli install --skills
+
+# 6. Configure environment
 cp .env.example .env
 # Edit .env with your application's credentials and URLs
 
-# 6. Install browsers
+# 7. Install browsers
 uv run playwright install chromium
 
-# 7. Run tests
+# 8. Run tests
 uv run pytest -m smoke                  # Smoke suite only
 uv run pytest -m regression             # Full regression suite
 uv run pytest --headed                   # Force visible browser (overrides pyproject.toml)
@@ -1005,7 +1008,7 @@ uv run pytest --headless                 # Force headless
 uv run pytest -k "test_login"           # Run tests matching a keyword
 uv run pytest tests/ui/login_page_tests.py  # Single file
 
-# 8. Open HTML report
+# 9. Open HTML report
 open test-result/report.html            # macOS
 xdg-open test-result/report.html       # Linux
 ```
